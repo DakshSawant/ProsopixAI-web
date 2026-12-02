@@ -40,6 +40,6 @@ Test locally with `python -m http.server` in this folder, then open http://local
 Code: your choice (add a LICENSE file). The InsightFace models are released for **non-commercial research use only**;
 check their terms before using this commercially. ONNX Runtime Web is MIT. JSZip is MIT or GPLv3.
 
-#screenshot
+## Screenshot
 <img width="1200" height="760" alt="prosopixai-web" src="https://github.com/user-attachments/assets/5291f04f-9ea1-41c8-99d2-3ccfb094b21f" />
 
