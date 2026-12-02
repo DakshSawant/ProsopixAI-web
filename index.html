@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProsopixAI · Offline face search</title>
+<meta name="description" content="Find one person across a large photo archive. Runs entirely in your browser, nothing is uploaded.">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="side">
+  <div class="brand">
+    <img class="mark" src="assets/mark_dark.png" data-light="assets/mark_light.png" data-dark="assets/mark_dark.png" alt="" width="32" height="32">
+    <div><div class="wordmark">ProsopixAI</div><div class="muted sm">Offline face search</div></div>
+  </div>
+  <div class="gpu sm"><span id="gpuDot" class="dot"></span><span id="gpuText">Loading model…</span></div>
+
+  <section>
+    <h2><span class="num mono">01</span>Reference photos</h2>
+    <div id="refRow" class="refrow"><div class="refempty sm muted"><span>No photos chosen</span></div></div>
+    <p id="refCaption" class="sm muted">Choose 1–5 clear photos of one person</p>
+    <label class="btn secondary block"><input id="refInput" type="file" accept="image/*" multiple hidden>Choose photos…</label>
+  </section>
+  <section>
+    <h2><span class="num mono">02</span>Photo archive</h2>
+    <p id="archiveLabel" class="sm muted">No folder selected</p>
+    <label class="btn secondary block"><input id="archiveInput" type="file" webkitdirectory multiple hidden>Choose folder…</label>
+  </section>
+  <section>
+    <h2>Advanced</h2>
+    <div class="row sm"><span class="t2">Max image size</span>
+      <select id="maxSize"><option>800</option><option>1200</option><option selected>1600</option><option>2400</option></select></div>
+    <p class="sm muted">Larger values find smaller faces but run slower</p>
+  </section>
+  <label class="switch sm t2"><input id="themeSwitch" type="checkbox"><span class="track"></span>Dark mode</label>
+</aside>
+
+<main>
+  <header class="head">
+    <div><h1>Find a person</h1><p class="sm muted">Index your archive once, then search for anyone</p></div>
+    <div class="stats">
+      <div class="stat"><b id="stPhotos" class="mono">—</b><span class="sm muted">Photos indexed</span></div>
+      <div class="stat"><b id="stFaces" class="mono">—</b><span class="sm muted">Faces found</span></div>
+      <div class="stat"><b id="stMatches" class="mono">—</b><span id="stMatchesCap" class="sm muted">Matches</span></div>
+    </div>
+  </header>
+
+  <section class="card actions">
+    <div class="btns">
+      <button id="indexBtn" class="btn secondary tall">Build / update index</button>
+      <button id="findBtn" class="btn primary tall">Find person</button>
+      <button id="stopBtn" class="btn secondary tall danger" disabled>Stop</button>
+    </div>
+    <div class="bar" id="bar"><i id="barFill"></i></div>
+    <div class="row sm"><span id="status" class="muted">Choose reference photos and an archive folder to begin</span><span id="eta" class="mono muted"></span></div>
+  </section>
+
+  <section class="card tabs">
+    <div class="tabbar" role="tablist"><button class="tab on" data-tab="matches" role="tab">Matches</button><button class="tab" data-tab="log" role="tab">Activity log</button></div>
+    <div id="paneMatches">
+      <div class="toolbar">
+        <div class="thr">
+          <div class="sm"><b class="semi">Match strictness</b> <span id="thrVal" class="mono accent">0.40</span> <span id="thrHint" class="muted"></span></div>
+          <input id="thr" type="range" min="0.25" max="0.70" step="0.01" value="0.40" aria-label="Match strictness">
+        </div>
+        <div class="seg" id="filter"><button class="on">All</button><button>Solo</button><button>Group</button></div>
+        <button id="exportBtn" class="btn primary" disabled>Export</button>
+      </div>
+      <div id="grid" class="grid"></div>
+      <div id="empty" class="empty">
+        <svg width="96" height="72" viewBox="0 0 96 72" aria-hidden="true"><path d="M1 15V1h14M81 1h14v14M95 57v14H81M15 71H1V57" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <b id="emptyTitle">No matches yet</b>
+        <p id="emptyText" class="sm muted">Choose a reference photo and an archive folder, build the index, then click Find person</p>
+      </div>
+      <button id="moreBtn" class="btn secondary" hidden>Show more</button>
+    </div>
+    <pre id="paneLog" class="log mono sm" hidden></pre>
+  </section>
+  <p class="foot sm muted">Runs entirely in your browser. Your photos and face data never leave this device. Results are candidates to review, not proof of identity.</p>
+</main>
+<script src="vendor/ort.webgpu.min.js"></script>
+<script src="vendor/jszip.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
