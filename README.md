@@ -3,7 +3,7 @@
 Find one person across a large photo archive. Everything runs **in your browser**: the face model is loaded
 from this repo, photos are read locally, and nothing is uploaded anywhere.
 
-**Live demo:**https://dakshsawant.github.io/ProsopixAI-web/**
+**Live demo: **https://dakshsawant.github.io/ProsopixAI-web/**
 
 ## How it works
 1. **Reference photos**: choose 1–5 clear photos of the person.
