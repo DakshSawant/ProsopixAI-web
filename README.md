@@ -44,3 +44,20 @@ check their terms before using this commercially. ONNX Runtime Web is MIT. JSZip
 
 ## Screenshot
 <img width="1200" height="760" alt="prosopixai-web" src="https://github.com/user-attachments/assets/5291f04f-9ea1-41c8-99d2-3ccfb094b21f" />
+
+### Prosopix AI — AI-Powered Desktop Facial Recognition & Photo Management System
+
+An AI-powered Windows desktop application designed to search, identify, and organise photographs of a specific person across large photo archives using facial recognition and deep learning.
+
+**Key Features:**
+- **AI Facial Recognition:** Uses InsightFace's `buffalo_l` model for face detection and recognition.
+- **Reference-Based Search:** Identifies a person using 1–5 reference photographs.
+- **Automated Photo Classification:** Separates matching photographs into Solo and Group categories.
+- **Offline Processing:** Runs entirely on the local computer without uploading photographs to external servers.
+- **Incremental Indexing:** Caches previously processed images and indexes only new or modified photographs.
+- **GPU Acceleration:** Supports GPU processing for faster facial recognition, with automatic CPU fallback.
+- **Safe Export:** Copies matching original photographs into organised folders without modifying or deleting source files.
+
+**Technology Stack:** Python, InsightFace, ONNX Runtime, Computer Vision, Deep Learning, Windows Desktop.
+
+**Project Repository:** [github.com/bot16665/Prosopix-AI](https://github.com/bot16665/Prosopix-AI)
